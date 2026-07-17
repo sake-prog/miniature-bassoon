@@ -1,0 +1,197 @@
+@model Task2.Models.Employee
+
+<form asp-action="SaveEmployee" method="post">
+
+    <div class="container mt-5 card p-4">
+
+        <h3>Add Education Details</h3>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">Institution</label>
+            </div>
+            <div class="col-md-5">
+                <input type="text"
+                       id="Institution"
+                       class="form-control"
+                       placeholder="Enter Institution" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">Degree</label>
+            </div>
+            <div class="col-md-5">
+                <input type="text"
+                       id="Degree"
+                       class="form-control"
+                       placeholder="Enter Degree" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">Percentage</label>
+            </div>
+            <div class="col-md-5">
+                <input type="number"
+                       id="Percentage"
+                       step="0.01"
+                       class="form-control"
+                       placeholder="Enter Percentage" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">Year Of Passing</label>
+            </div>
+            <div class="col-md-5">
+                <input type="number"
+                       id="YearOfPassing"
+                       class="form-control"
+                       placeholder="Enter Year" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">From</label>
+            </div>
+            <div class="col-md-5">
+                <input type="date"
+                       id="From"
+                       class="form-control"
+                       placeholder="From" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label class="form-label">To</label>
+            </div>
+            <div class="col-md-5">
+                <input type="date"
+                       id="To"
+                       class="form-control"
+                       placeholder="To" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-8 text-end">
+                <button type="button"
+                        id="btnAdd"
+                        class="btn btn-primary">
+                    Add
+                </button>
+            </div>
+        </div>
+
+        <table class="table table-bordered" id="educationTable">
+            <thead>
+                <tr>
+                    <th>Institution</th>
+                    <th>Degree</th>
+                    <th>Percentage</th>
+                    <th>Year</th>
+                    <th>From</th>
+                    <th>To</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        
+        <div id="hiddenFields"></div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                Save
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+
+    <script>
+       
+
+        $(document).ready(function () {
+
+            var educationList = [];
+
+            $("#btnAdd").click(function () {
+                 alert("clicked");
+                var institution = $("#Institution").val().trim();
+                var degree = $("#Degree").val().trim();
+                var percentage = $("#Percentage").val().trim();
+                var year = $("#YearOfPassing").val().trim();
+                var from = $("#From").val();
+                var to = $("#To").val();
+
+                if (institution == "" ||
+                    degree == "" ||
+                    percentage == "" ||
+                    year == "") {
+
+                    alert("Please fill all fields.");
+                    return;
+                }
+
+                educationList.push({
+    Institution: institution,
+    Degree: degree,
+    Percentage: percentage,
+    YearOfPassing: year,
+    From: from,
+    To: to
+});
+
+                loadEducation();
+
+                $("#Institution").val("");
+                $("#Degree").val("");
+                $("#Percentage").val("");
+                $("#YearOfPassing").val("");
+                     $("#From").val("");
+                         $("#To").val("");
+            });
+
+            function loadEducation() {
+
+                $("#educationTable tbody").empty();
+                $("#hiddenFields").empty();
+
+                $.each(educationList, function (i, item) {
+
+                    $("#educationTable tbody").append(`
+                        <tr>
+                            <td>${item.Institution}</td>
+                            <td>${item.Degree}</td>
+                            <td>${item.Percentage}</td>
+                            <td>${item.YearOfPassing}</td>
+                             <td>${item.From}</td>
+    <td>${item.To}</td>
+                        </tr>
+                    `);
+
+                    $("#hiddenFields").append(`
+                        <input type="hidden" name="EducationDetails[${i}].Institution" value="${item.Institution}" />
+                        <input type="hidden" name="EducationDetails[${i}].Degree" value="${item.Degree}" />
+                        <input type="hidden" name="EducationDetails[${i}].Percentage" value="${item.Percentage}" />
+                        <input type="hidden" name="EducationDetails[${i}].YearOfPassing" value="${item.YearOfPassing}" />
+                      <input type="hidden" name="EducationDetails[${i}].From" value="${item.From}" />
+                         <input type="hidden" name="EducationDetails[${i}].To" value="${item.To}" />
+                    `);
+
+                });
+
+            }
+
+        });
+
+    </script>

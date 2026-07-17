@@ -1,0 +1,223 @@
+﻿@model Task2.Models.Employee
+
+<div class="container mt-5 card p-4">
+
+    <h2>Edit Employee</h2>
+    <hr />
+
+    <form>
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Employee Code</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="EmployeeCode" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Name</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="Name" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Email</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="Email" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Password</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="Password" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Phone</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="Phone" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Age</label>
+            </div>
+            <div class="col-md-8">
+                <input class="form-control" asp-for="Age" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Date Of Birth</label>
+            </div>
+            <div class="col-md-8">
+                <input type="date" class="form-control" asp-for="DateOfBirth" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Date Of Joining</label>
+            </div>
+            <div class="col-md-8">
+                <input type="date" class="form-control" asp-for="DateOfJoining" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Office Time</label>
+            </div>
+
+            <div class="col-md-8">
+                <input type="time" class="form-control" asp-for="OfficeTime" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+
+            <div class="col-md-4">
+                <label>Gender</label>
+            </div>
+
+            <div class="col-md-8">
+
+                <input type="radio"
+                       asp-for="Gender"
+                       value="Male" />
+                Male
+
+
+                <input type="radio"
+                       asp-for="Gender"
+                       value="Female" />
+                Female
+
+
+                <input type="radio"
+                       asp-for="Gender"
+                       value="Others" />
+                Others
+
+            </div>
+
+        </div>
+
+
+        <button type="button" id="submit" class="btn btn-primary">
+            Update
+        </button>
+
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+
+    </form>
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+
+        $("#submit").click(function(e){
+
+            e.preventDefault();
+
+
+            var employee = {
+
+                Id: $("#Id").val(),
+
+                EmployeeCode: $("#EmployeeCode").val(),
+
+                Name: $("#Name").val(),
+
+                Email: $("#Email").val(),
+
+                Password: $("#Password").val(),
+
+                Phone: $("#Phone").val(),
+
+                Age: $("#Age").val(),
+
+                DateOfBirth: $("#DateOfBirth").val(),
+
+                DateOfJoining: $("#DateOfJoining").val(),
+
+                OfficeTime: $("#OfficeTime").val(),
+
+                Gender: $("input[name='Gender']:checked").val()
+
+            };
+
+
+            $.ajax({
+
+                url: "/Employee/Edit",
+
+                type: "POST",
+
+                data: employee,
+
+
+                success:function(response){
+
+                    if(response.success)
+                    {
+                        alert(response.message);
+
+                        window.location.href="/Employee/Index";
+                    }
+                    else
+                    {
+                        alert(response.message);
+                    }
+
+                },
+
+
+                error:function(){
+
+                    alert("Server Error");
+
+                }
+
+            });
+
+
+        });
+
+
+    </script>
+}
