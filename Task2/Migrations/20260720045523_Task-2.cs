@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Task2.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class Task2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,8 +41,8 @@ namespace Task2.Migrations
                     Degree = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Percentage = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     YearOfPassing = table.Column<int>(type: "int", nullable: false),
-                    From = table.Column<int>(type: "int", nullable: false),
-                    To = table.Column<int>(type: "int", nullable: false),
+                    From = table.Column<DateOnly>(type: "date", nullable: true),
+                    To = table.Column<DateOnly>(type: "date", nullable: true),
                     EmployeeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>

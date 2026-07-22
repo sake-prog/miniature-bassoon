@@ -13,10 +13,14 @@ namespace Task2.Models
         public decimal Percentage { get; set; }
         [Display(Name = "Year Of Passing")]
         public int YearOfPassing { get; set; }
-        
-        public int From { get; set; }
 
-        public int To { get; set; }
+        [Display(Name = "From")]
+        [DataType(DataType.Date)]
+        public DateOnly? From { get; set; }
+
+        [Display(Name = "To")]
+        [DataType(DataType.Date)]
+        public DateOnly? To { get; set; }
         public Guid EmployeeId { get; set; }
         public Employee Employee { get; set; }
     }

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.Identity.Client;
+using System.ComponentModel.DataAnnotations;
 
 namespace Task2.Models
 {
@@ -48,11 +49,11 @@ namespace Task2.Models
             [Display(Name = "Office Time")]
             public TimeOnly OfficeTime { get; set; }
 
-
             [Display(Name = "Gender")]
             public string Gender { get; set; }
 
         public ICollection<EducationDetail> EducationDetails { get; set; } = new List<EducationDetail>();
-
-        }
+        //public Guid Department_Id { get; set; }
+        //public Department department { get; set; }
+    }
 }

@@ -12,8 +12,8 @@ using Task2.Data;
 namespace Task2.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20260717111251_Initial")]
-    partial class Initial
+    [Migration("20260720045523_Task-2")]
+    partial class Task2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,8 +38,8 @@ namespace Task2.Migrations
                     b.Property<Guid>("EmployeeId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("From")
-                        .HasColumnType("int");
+                    b.Property<DateOnly?>("From")
+                        .HasColumnType("date");
 
                     b.Property<string>("Institution")
                         .IsRequired()
@@ -48,8 +48,8 @@ namespace Task2.Migrations
                     b.Property<decimal>("Percentage")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("To")
-                        .HasColumnType("int");
+                    b.Property<DateOnly?>("To")
+                        .HasColumnType("date");
 
                     b.Property<int>("YearOfPassing")
                         .HasColumnType("int");

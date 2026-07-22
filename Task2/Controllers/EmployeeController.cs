@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Task2.Data;
 using Task2.Models;
+using Task2.ViewModel;
 
 namespace Task2.Controllers
 {
@@ -16,69 +18,101 @@ namespace Task2.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            var employees = _context.Employees.ToList();
+            var employees = _context.Employees.Include(e => e.EducationDetails).ToList();
             return View(employees);
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            var viewModel = new CreateEmployeeViewModel();
+            return View(viewModel);
         }
 
         [HttpPost]
-        public IActionResult Create(Employee employee)
+        public IActionResult Create(CreateEmployeeViewModel viewModel)
         {
-            if (ModelState.IsValid)
+            try
             {
-                employee.Id = Guid.NewGuid();
-
-                foreach (var edu in employee.EducationDetails)
+                if (!ModelState.IsValid)                
                 {
-                    edu.Id = Guid.NewGuid();
-                    edu.EmployeeId = employee.Id;
+                    return View(viewModel);
                 }
+
+                var employee = viewModel.ToEmployeeEntity();
+
                 _context.Employees.Add(employee);
                 _context.SaveChanges();
-                return RedirectToAction("Index");
-            } 
-            return View(employee);
 
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error: {ex.Message}");
+                return View(viewModel);
+            }
         }
 
         [HttpGet]
         public IActionResult Edit(Guid id)
         {
-            var employee = _context.Employees.Find(id);
+            var employee = _context.Employees.Include(e => e.EducationDetails).FirstOrDefault(e => e.Id == id);
 
             if (employee == null)
             {
                 return NotFound();
             }
 
-            return View(employee);
+            var viewmodel = CreateEmployeeViewModel.FromEntity(employee);
+            return View(viewmodel);
         }
 
         [HttpPost]
-        public IActionResult Edit(Employee employee)
+        public IActionResult Edit(CreateEmployeeViewModel viewModel)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                _context.Employees.Update(employee);
-                _context.SaveChanges();
-
-                return Json(new
-                {
-                    success = true,
-                    message = "Employee Updated Successfully"
-                });
+                return Json(new { success = false, message = "Validation failed. Please check the form." });
             }
 
-            return Json(new
+            var employee = _context.Employees.Include(e => e.EducationDetails).FirstOrDefault(e => e.Id == viewModel.Employee.Id);
+
+            employee.EmployeeCode = viewModel.Employee.EmployeeCode;
+            employee.Name = viewModel.Employee.Name;
+            employee.Email = viewModel.Employee.Email;
+            employee.Password = viewModel.Employee.Password;
+            employee.Phone = viewModel.Employee.Phone;
+            employee.Age = viewModel.Employee.Age;
+            employee.DateOfBirth = viewModel.Employee.DateOfBirth;
+            employee.DateOfJoining = viewModel.Employee.DateOfJoining;
+            employee.OfficeTime = viewModel.Employee.OfficeTime;
+            employee.Gender = viewModel.Employee.Gender;
+
+            if(viewModel.EducationDetails != null)
             {
-                success = false,
-                message = "Update Failed"
-            });
+                foreach(var edu in viewModel.EducationDetails)
+                {
+                    if(edu.Id != Guid.Empty)
+                    {
+                        var existing = employee.EducationDetails.FirstOrDefault(x => x.Id == edu.Id);
+
+                        if(existing != null)
+                        {
+                            existing.Institution = edu.Institution;
+                            existing.Degree = edu.Degree;
+                            existing.Percentage = edu.Percentage;
+                            existing.YearOfPassing = edu.YearOfPassing;
+                            existing.From = edu.From;
+                            existing.To = edu.To;
+                        }
+                    }
+                }
+            }
+           
+                _context.SaveChanges();
+           
+            return Json(new { success = true, message = "Employee Updated Successfully" });
+            
         }
 
         [HttpGet]
@@ -117,7 +151,7 @@ namespace Task2.Controllers
         [HttpGet]
         public IActionResult Details(Guid id)
         {
-            var employee = _context.Employees.Find(id);
+            var employee = _context.Employees.Include(e => e.EducationDetails).FirstOrDefault(e=>e.Id == id);
             if (employee == null)
             {
                 return NotFound();

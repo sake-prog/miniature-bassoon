@@ -1,4 +1,4 @@
-﻿@model Task2.Models.Employee
+﻿@model Task2.ViewModel.CreateEmployeeViewModel
 
 <div class="container mt-5 card p-4">
 
@@ -7,14 +7,14 @@
 
     <form>
 
-        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Employee.Id" />
 
         <div class="row mb-3">
             <div class="col-md-4">
                 <label>Employee Code</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="EmployeeCode" />
+                <input class="form-control" asp-for="Employee.EmployeeCode" />
             </div>
         </div>
 
@@ -24,7 +24,7 @@
                 <label>Name</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="Name" />
+                <input class="form-control" asp-for="Employee.Name" />
             </div>
         </div>
 
@@ -34,7 +34,7 @@
                 <label>Email</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="Email" />
+                <input class="form-control" asp-for="Employee.Email" />
             </div>
         </div>
 
@@ -44,7 +44,7 @@
                 <label>Password</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="Password" />
+                <input class="form-control" asp-for="Employee.Password" />
             </div>
         </div>
 
@@ -54,7 +54,7 @@
                 <label>Phone</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="Phone" />
+                <input class="form-control" asp-for="Employee.Phone" />
             </div>
         </div>
 
@@ -64,7 +64,7 @@
                 <label>Age</label>
             </div>
             <div class="col-md-8">
-                <input class="form-control" asp-for="Age" />
+                <input class="form-control" asp-for="Employee.Age" />
             </div>
         </div>
 
@@ -74,7 +74,7 @@
                 <label>Date Of Birth</label>
             </div>
             <div class="col-md-8">
-                <input type="date" class="form-control" asp-for="DateOfBirth" />
+                <input type="date" class="form-control" asp-for="Employee.DateOfBirth" />
             </div>
         </div>
 
@@ -84,7 +84,7 @@
                 <label>Date Of Joining</label>
             </div>
             <div class="col-md-8">
-                <input type="date" class="form-control" asp-for="DateOfJoining" />
+                <input type="date" class="form-control" asp-for="Employee.DateOfJoining" />
             </div>
         </div>
 
@@ -95,7 +95,7 @@
             </div>
 
             <div class="col-md-8">
-                <input type="time" class="form-control" asp-for="OfficeTime" />
+                <input type="time" class="form-control" asp-for="Employee.OfficeTime" />
             </div>
         </div>
 
@@ -109,27 +109,27 @@
             <div class="col-md-8">
 
                 <input type="radio"
-                       asp-for="Gender"
+                       asp-for="Employee.Gender"
                        value="Male" />
                 Male
 
 
                 <input type="radio"
-                       asp-for="Gender"
+                       asp-for="Employee.Gender"
                        value="Female" />
                 Female
 
 
                 <input type="radio"
-                       asp-for="Gender"
+                       asp-for="Employee.Gender"
                        value="Others" />
                 Others
 
             </div>
-
         </div>
+        <partial name="_EditEducation.cshtml" model="Model" />
 
-
+        
         <button type="button" id="submit" class="btn btn-primary">
             Update
         </button>
@@ -139,8 +139,6 @@
            class="btn btn-secondary">
             Back
         </a>
-
-
     </form>
 
 </div>
@@ -149,75 +147,38 @@
 @section Scripts
 {
     <script>
-
-        $("#submit").click(function(e){
+        $("#submit").click(function (e) {
 
             e.preventDefault();
-
-
-            var employee = {
-
-                Id: $("#Id").val(),
-
-                EmployeeCode: $("#EmployeeCode").val(),
-
-                Name: $("#Name").val(),
-
-                Email: $("#Email").val(),
-
-                Password: $("#Password").val(),
-
-                Phone: $("#Phone").val(),
-
-                Age: $("#Age").val(),
-
-                DateOfBirth: $("#DateOfBirth").val(),
-
-                DateOfJoining: $("#DateOfJoining").val(),
-
-                OfficeTime: $("#OfficeTime").val(),
-
-                Gender: $("input[name='Gender']:checked").val()
-
-            };
-
-
+            var i = $("form").serialize();
             $.ajax({
 
                 url: "/Employee/Edit",
 
                 type: "POST",
 
-                data: employee,
+                data: i,
 
+                success: function (response) {
 
-                success:function(response){
+                    if (response.success) {
 
-                    if(response.success)
-                    {
                         alert(response.message);
+                        window.location.href = "/Employee/Index";
 
-                        window.location.href="/Employee/Index";
-                    }
-                    else
-                    {
+                    } else {
+
                         alert(response.message);
                     }
-
                 },
 
-
-                error:function(){
+                error: function () {
 
                     alert("Server Error");
-
                 }
 
             });
 
-
         });
-
-
     </script>
 }

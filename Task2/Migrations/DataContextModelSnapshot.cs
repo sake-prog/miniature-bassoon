@@ -35,8 +35,8 @@ namespace Task2.Migrations
                     b.Property<Guid>("EmployeeId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("From")
-                        .HasColumnType("int");
+                    b.Property<DateOnly?>("From")
+                        .HasColumnType("date");
 
                     b.Property<string>("Institution")
                         .IsRequired()
@@ -45,8 +45,8 @@ namespace Task2.Migrations
                     b.Property<decimal>("Percentage")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("To")
-                        .HasColumnType("int");
+                    b.Property<DateOnly?>("To")
+                        .HasColumnType("date");
 
                     b.Property<int>("YearOfPassing")
                         .HasColumnType("int");
