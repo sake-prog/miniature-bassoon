@@ -6,6 +6,7 @@ namespace Task2.ViewModel
     {
         public EmployeeViewModel Employee { get; set; } = new EmployeeViewModel();
         public List<EducationDetailViewModel> EducationDetails { get; set; } = new List<EducationDetailViewModel>();
+        public List<Department> Departments { get; set; } = new List<Department>();
 
 
         public Employee ToEmployeeEntity()
@@ -23,6 +24,7 @@ namespace Task2.ViewModel
                 DateOfJoining = this.Employee.DateOfJoining,
                 OfficeTime = this.Employee.OfficeTime,
                 Gender = this.Employee.Gender,
+                Department_Id = this.Employee.Department_Id,
                 EducationDetails = new List<EducationDetail>()
             };
 
@@ -69,7 +71,8 @@ namespace Task2.ViewModel
                     DateOfBirth = employee.DateOfBirth,
                     DateOfJoining = employee.DateOfJoining,
                     OfficeTime = employee.OfficeTime,
-                    Gender = employee.Gender
+                    Gender = employee.Gender,
+                    Department_Id = employee.Department_Id
                 },
                 EducationDetails = new List<EducationDetailViewModel>()
             };

@@ -53,7 +53,7 @@ namespace Task2.Models
             public string Gender { get; set; }
 
         public ICollection<EducationDetail> EducationDetails { get; set; } = new List<EducationDetail>();
-        //public Guid Department_Id { get; set; }
-        //public Department department { get; set; }
+        public Guid? Department_Id { get; set; }
+        public Department? department { get; set; }
     }
 }

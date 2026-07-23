@@ -25,6 +25,7 @@ namespace Task2.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.Departments = _context.Departments.ToList();
             var viewModel = new CreateEmployeeViewModel();
             return View(viewModel);
         }
@@ -112,7 +113,6 @@ namespace Task2.Controllers
                 _context.SaveChanges();
            
             return Json(new { success = true, message = "Employee Updated Successfully" });
-            
         }
 
         [HttpGet]

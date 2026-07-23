@@ -12,7 +12,7 @@ namespace Task2.Data
         }
         public DbSet<Employee> Employees { get; set; }
         public DbSet<EducationDetail> educationDetails { get; set; }
-        //public DbSet<Department> Departments { get; set; }
+        public DbSet<Department> Departments { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -28,15 +28,15 @@ namespace Task2.Data
                 .HasForeignKey(e => e.EmployeeId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            //modelBuilder.Entity<Department>()
-            //    .Property(e => e.Id)
-            //    .HasDefaultValueSql("NEWID()");
+            modelBuilder.Entity<Department>()
+                .Property(e => e.Id)
+                .HasDefaultValueSql("NEWID()");
 
-            //modelBuilder.Entity<Employee>()
-            //    .HasOne(e => e.department)
-            //    .WithMany(e => e.Employees)
-            //    .HasForeignKey(e => e.Department_Id)
-            //    .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Employee>()
+                .HasOne(e => e.department)
+                .WithMany(e => e.Employees)
+                .HasForeignKey(e => e.Department_Id)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

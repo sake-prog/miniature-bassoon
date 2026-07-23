@@ -43,5 +43,7 @@ namespace Task2.ViewModel
 
         [Display(Name = "Gender")]
         public string Gender { get; set; }
+
+        public Guid? Department_Id { get; set; }
     }
 }

@@ -22,6 +22,45 @@ namespace Task2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Task2.Models.Department", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
+                    b.Property<DateOnly>("CreatedDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Createdby")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Dep_id")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("EditedDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Editedby")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("code")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("isActive")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Departments");
+                });
+
             modelBuilder.Entity("Task2.Models.EducationDetail", b =>
                 {
                     b.Property<Guid>("Id")
@@ -74,6 +113,9 @@ namespace Task2.Migrations
                     b.Property<DateOnly>("DateOfJoining")
                         .HasColumnType("date");
 
+                    b.Property<Guid?>("Department_Id")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -102,6 +144,8 @@ namespace Task2.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Department_Id");
+
                     b.ToTable("Employees");
                 });
 
@@ -114,6 +158,21 @@ namespace Task2.Migrations
                         .IsRequired();
 
                     b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("Task2.Models.Employee", b =>
+                {
+                    b.HasOne("Task2.Models.Department", "department")
+                        .WithMany("Employees")
+                        .HasForeignKey("Department_Id")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("department");
+                });
+
+            modelBuilder.Entity("Task2.Models.Department", b =>
+                {
+                    b.Navigation("Employees");
                 });
 
             modelBuilder.Entity("Task2.Models.Employee", b =>
